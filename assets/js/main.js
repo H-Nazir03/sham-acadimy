@@ -346,7 +346,7 @@
     window.addEventListener("scroll", onScroll, { passive: true });
 
    
-    setMenu(false);
+
  
     window.matchMedia("(min-width: 992px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
 
