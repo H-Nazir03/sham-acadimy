@@ -345,23 +345,9 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    var burger = $("#burger"), menu = $("#menu");
-    function setMenu(open) {
-      burger.setAttribute("aria-expanded", String(open));
-      burger.setAttribute("aria-label", t(open ? "nav.close" : "nav.menu"));
-      menu.classList.toggle("open", open);
-      menu.setAttribute("aria-hidden", String(!open));
-      if (open) menu.removeAttribute("inert"); else menu.setAttribute("inert", "");
-      document.body.classList.toggle("no-scroll", open);
-      header.classList.toggle("menu-open", open);
-      if (open) { var f = $("a", menu); if (f) f.focus(); }
-    }
+   
     setMenu(false);
-    burger.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
-    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); burger.focus(); }
-    });
+ 
     window.matchMedia("(min-width: 992px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
 
     $("#langBtn").addEventListener("click", function () {
